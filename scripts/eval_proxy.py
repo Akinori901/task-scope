@@ -414,12 +414,19 @@ class ProxyHandler(BaseHTTPRequestHandler):
             self._respond(500, {"error": str(e)})
 
     def _respond(self, status: int, data: dict) -> None:
+        # Content-Length は必須。BaseHTTPServer の既定は HTTP/1.0 応答なので、
+        # これが無いと本文の終端が「接続が閉じるまで」でしか判断できない。
+        # curl で直に叩くと EOF まで読めて全文が取れるが、Docker の
+        # host.docker.internal を挟むと途中で打ち切られ、生成文が数百字で
+        # 切れて届く（SkillLogger の志望動機が途中で止まった原因）。
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         # Access-Control-Allow-Origin は付けない。呼び出し元は backend（サーバー間通信）
         # だけで、ブラウザから直接叩かせる理由がないため。
         self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(json.dumps(data, ensure_ascii=False).encode("utf-8"))
+        self.wfile.write(body)
 
     def log_message(self, format: str, *args: object) -> None:
         print(f"[eval-proxy] {args[0]}" if args else "[eval-proxy]")
