@@ -10,7 +10,7 @@ import ChatIcon from "@mui/icons-material/Chat";
 import CodeIcon from "@mui/icons-material/Code";
 import DescriptionIcon from "@mui/icons-material/Description";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlineOutlined";
 import GavelIcon from "@mui/icons-material/Gavel";
 import GradingIcon from "@mui/icons-material/Grading";
 import FactCheckIcon from "@mui/icons-material/FactCheck";
@@ -171,7 +171,7 @@ export default function CommentSection({ ticket, ticketId, setSnackMessage }: Pr
         <AccordionSummary expandIcon={<ExpandMoreIcon />}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <ChatIcon color="primary" fontSize="small" />
-            <Typography variant="subtitle1" fontWeight={600}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
               コメント ({ticket.comments?.length ?? 0})
             </Typography>
             {/* 見出し全体が button なので、入れ子の button にならないよう span で描画する */}
@@ -197,7 +197,7 @@ export default function CommentSection({ ticket, ticketId, setSnackMessage }: Pr
           anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
           slotProps={{ paper: { sx: { p: 2, maxWidth: 380 } } }}
         >
-          <Typography variant="subtitle2" fontWeight={700} gutterBottom>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700 }} gutterBottom>
             コメントタグについて
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
@@ -278,7 +278,7 @@ export default function CommentSection({ ticket, ticketId, setSnackMessage }: Pr
                 >
                   {/* ヘッダー行 */}
                   <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.5, flexWrap: "wrap" }}>
-                    <Typography variant="body2" fontWeight={700}>
+                    <Typography variant="body2" sx={{ fontWeight: 700 }}>
                       {comment.created_user_name ?? (comment.source === "ai" ? "AI" : comment.source === "manual" ? "手動" : "不明")}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -479,7 +479,7 @@ export default function CommentSection({ ticket, ticketId, setSnackMessage }: Pr
             anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
             slotProps={{ paper: { sx: { p: 2, maxWidth: 360 } } }}
           >
-            <Typography variant="subtitle2" fontWeight={700} gutterBottom>
+            <Typography variant="subtitle2" sx={{ fontWeight: 700 }} gutterBottom>
               コメントの投稿フロー
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>

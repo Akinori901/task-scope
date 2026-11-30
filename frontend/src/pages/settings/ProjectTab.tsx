@@ -4,7 +4,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import FolderIcon from "@mui/icons-material/Folder";
 import FolderOpenIcon from "@mui/icons-material/FolderOpen";
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlineOutlined";
 import {
   Alert,
   Box,
@@ -104,7 +104,7 @@ export default function ProjectTab({ selectedProjectId, setSelectedProjectId }: 
     <>
       {/* 除外ステータス設定 */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-        <Typography variant="h6" fontWeight={700}>
+        <Typography variant="h6" sx={{ fontWeight: 700 }}>
           除外ステータス設定
         </Typography>
         <IconButton
@@ -121,7 +121,7 @@ export default function ProjectTab({ selectedProjectId, setSelectedProjectId }: 
           anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
           slotProps={{ paper: { sx: { p: 2, maxWidth: 400 } } }}
         >
-          <Typography variant="subtitle2" fontWeight={700} gutterBottom>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700 }} gutterBottom>
             除外ステータスとは？
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
@@ -211,7 +211,7 @@ export default function ProjectTab({ selectedProjectId, setSelectedProjectId }: 
       {/* コードリポジトリ設定 */}
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mt: 3 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-          <Typography variant="h6" fontWeight={700}>
+          <Typography variant="h6" sx={{ fontWeight: 700 }}>
             コードリポジトリ
           </Typography>
           <IconButton
@@ -228,7 +228,7 @@ export default function ProjectTab({ selectedProjectId, setSelectedProjectId }: 
             anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
             slotProps={{ paper: { sx: { p: 2, maxWidth: 420 } } }}
           >
-            <Typography variant="subtitle2" fontWeight={700} gutterBottom>
+            <Typography variant="subtitle2" sx={{ fontWeight: 700 }} gutterBottom>
               コードリポジトリとは？
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
@@ -281,14 +281,14 @@ export default function ProjectTab({ selectedProjectId, setSelectedProjectId }: 
                   {repositories.map((repo: CodeRepository) => (
                     <TableRow key={repo.id} hover>
                       <TableCell>
-                        <Typography variant="body2" fontWeight={600}>
+                        <Typography variant="body2" sx={{ fontWeight: 600 }}>
                           {repo.project_key}
                         </Typography>
                       </TableCell>
                       <TableCell>
                         {repo.name}
                         {repo.description && (
-                          <Typography variant="caption" color="text.secondary" display="block">
+                          <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
                             {repo.description}
                           </Typography>
                         )}
@@ -511,14 +511,14 @@ export default function ProjectTab({ selectedProjectId, setSelectedProjectId }: 
                   <ListItemIcon sx={{ minWidth: 36 }}>
                     <ArrowUpwardIcon fontSize="small" />
                   </ListItemIcon>
-                  <ListItemText primary="上へ（親ディレクトリ）" primaryTypographyProps={{ variant: "body2" }} />
+                  <ListItemText primary="上へ（親ディレクトリ）" slotProps={{ primary: { variant: "body2" } }} />
                 </ListItemButton>
               )}
               {browseDirList.length === 0 ? (
                 <ListItem>
                   <ListItemText
                     primary="サブディレクトリがありません"
-                    primaryTypographyProps={{ variant: "body2", color: "text.secondary" }}
+                    slotProps={{ primary: { variant: "body2", color: "text.secondary" } }}
                   />
                 </ListItem>
               ) : (
@@ -530,7 +530,7 @@ export default function ProjectTab({ selectedProjectId, setSelectedProjectId }: 
                     <ListItemIcon sx={{ minWidth: 36 }}>
                       <FolderIcon fontSize="small" color="action" />
                     </ListItemIcon>
-                    <ListItemText primary={dir} primaryTypographyProps={{ variant: "body2" }} />
+                    <ListItemText primary={dir} slotProps={{ primary: { variant: "body2" } }} />
                   </ListItemButton>
                 ))
               )}

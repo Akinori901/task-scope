@@ -1,4 +1,4 @@
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlineOutlined";
 import ScheduleIcon from "@mui/icons-material/Schedule";
 import {
   Box,
@@ -152,7 +152,7 @@ export default function DifficultyRadarChart({ evaluation }: Props) {
               anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
               slotProps={{ paper: { sx: { p: 2, maxWidth: 380 } } }}
             >
-              <Typography variant="subtitle2" fontWeight={700} gutterBottom>
+              <Typography variant="subtitle2" sx={{ fontWeight: 700 }} gutterBottom>
                 難易度評価とは
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
@@ -160,7 +160,7 @@ export default function DifficultyRadarChart({ evaluation }: Props) {
                 総合スコアは6軸の加重評価で、最もリスクの高い軸を重視して算出されます。
               </Typography>
               <Divider sx={{ my: 1 }} />
-              <Typography variant="subtitle2" fontWeight={700} gutterBottom>
+              <Typography variant="subtitle2" sx={{ fontWeight: 700 }} gutterBottom>
                 対処区分
               </Typography>
               <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
@@ -179,7 +179,7 @@ export default function DifficultyRadarChart({ evaluation }: Props) {
                 ))}
               </Box>
               <Divider sx={{ my: 1 }} />
-              <Typography variant="subtitle2" fontWeight={700} gutterBottom>
+              <Typography variant="subtitle2" sx={{ fontWeight: 700 }} gutterBottom>
                 スコアの目安
               </Typography>
               <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
@@ -224,7 +224,7 @@ export default function DifficultyRadarChart({ evaluation }: Props) {
         {/* 対処区分コメント */}
         {evaluation.resolution_comment && (
           <Box sx={{ mb: 2, p: 1.5, bgcolor: "rgba(255,255,255,0.04)", borderRadius: 1, display: "flex", alignItems: "baseline", gap: 1 }}>
-            <Typography variant="body2" fontWeight={600} sx={{ whiteSpace: "nowrap" }}>
+            <Typography variant="body2" sx={{ fontWeight: 600, whiteSpace: "nowrap" }}>
               対処区分:
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -281,8 +281,8 @@ export default function DifficultyRadarChart({ evaluation }: Props) {
                       </Box>
                       <Typography
                         variant="body2"
-                        fontWeight={700}
-                        sx={{ color: getDifficultyColor(score) }}
+
+                        sx={{ fontWeight: 700, color: getDifficultyColor(score) }}
                       >
                         {score}
                       </Typography>
@@ -315,7 +315,7 @@ export default function DifficultyRadarChart({ evaluation }: Props) {
               >
                 {openAxis && (
                   <>
-                    <Typography variant="subtitle2" fontWeight={700} gutterBottom>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700 }} gutterBottom>
                       {openAxis.label}
                     </Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
@@ -365,7 +365,7 @@ export default function DifficultyRadarChart({ evaluation }: Props) {
             <Divider sx={{ my: 2 }} />
             <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1.5, flexWrap: "wrap" }}>
               <ScheduleIcon color="primary" fontSize="small" />
-              <Typography variant="subtitle1" fontWeight={600}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
                 推定工数
               </Typography>
               <IconButton
@@ -382,7 +382,7 @@ export default function DifficultyRadarChart({ evaluation }: Props) {
                 anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
                 slotProps={{ paper: { sx: { p: 2, maxWidth: 400 } } }}
               >
-                <Typography variant="subtitle2" fontWeight={700} gutterBottom>
+                <Typography variant="subtitle2" sx={{ fontWeight: 700 }} gutterBottom>
                   推定工数とバッファ係数
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
@@ -445,7 +445,7 @@ export default function DifficultyRadarChart({ evaluation }: Props) {
                         <Typography variant="body2">{row.phase}</Typography>
                       </TableCell>
                       <TableCell sx={{ width: 80 }}>
-                        <Typography variant="body2" fontWeight={700}>
+                        <Typography variant="body2" sx={{ fontWeight: 700 }}>
                           {row.days} 日
                         </Typography>
                       </TableCell>

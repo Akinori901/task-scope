@@ -98,7 +98,7 @@ export default function MilestoneTab({ msFilterProject, setMsFilterProject }: Pr
 
   return (
     <>
-      <Typography variant="h6" fontWeight={700}>マイルストーン期間設定</Typography>
+      <Typography variant="h6" sx={{ fontWeight: 700 }}>マイルストーン期間設定</Typography>
 
       <Box sx={{ mb: 2 }}>
         <FormControl size="small" sx={{ minWidth: 200 }}>

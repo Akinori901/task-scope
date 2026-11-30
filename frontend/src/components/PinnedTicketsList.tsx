@@ -54,7 +54,7 @@ export default function PinnedTicketsList() {
               <ListItemText
                 primary={
                   <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <Typography variant="body2" fontWeight={600} sx={{ minWidth: 100 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 100 }}>
                       {pin.ticket.issue_key}
                     </Typography>
                     <Typography variant="body2" noWrap>

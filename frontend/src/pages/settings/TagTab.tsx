@@ -40,7 +40,7 @@ export default function TagTab() {
 
   return (
     <>
-      <Typography variant="h6" fontWeight={700}>次工程タグ</Typography>
+      <Typography variant="h6" sx={{ fontWeight: 700 }}>次工程タグ</Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
         チケットに付与する次工程タグを管理します。
       </Typography>

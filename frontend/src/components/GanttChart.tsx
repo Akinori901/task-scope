@@ -719,7 +719,7 @@ function MilestoneSection({
             <IconButton size="small" sx={{ p: 0 }}>
               {isExpanded ? <ExpandLessIcon sx={{ fontSize: 18 }} /> : <ExpandMoreIcon sx={{ fontSize: 18 }} />}
             </IconButton>
-            <Typography variant="body2" fontWeight={600} noWrap title={ms.name} sx={{ flex: 1 }}>
+            <Typography variant="body2" noWrap title={ms.name} sx={{ fontWeight: 600, flex: 1 }}>
               {ms.name}
             </Typography>
           </Box>

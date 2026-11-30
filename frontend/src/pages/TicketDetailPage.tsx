@@ -230,7 +230,7 @@ export default function TicketDetailPage() {
       {ticket.children && ticket.children.length > 0 && (
         <Card>
           <CardContent>
-            <Typography variant="subtitle1" fontWeight={700} gutterBottom>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700 }} gutterBottom>
               子チケット ({ticket.children.length}件)
             </Typography>
             <Box component="table" sx={{ width: "100%", borderCollapse: "collapse", "& td, & th": { py: 0.5, px: 1, fontSize: 13 } }}>
@@ -251,7 +251,7 @@ export default function TicketDetailPage() {
                     onClick={() => navigate(`/tickets/${child.id}`)}
                   >
                     <td>
-                      <Typography variant="body2" fontWeight={600} color="primary">
+                      <Typography variant="body2" sx={{ fontWeight: 600 }} color="primary">
                         {child.issue_key}
                       </Typography>
                     </td>

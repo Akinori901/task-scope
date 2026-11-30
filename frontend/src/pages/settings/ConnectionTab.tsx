@@ -1,7 +1,7 @@
 import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlineOutlined";
 import SyncIcon from "@mui/icons-material/Sync";
 import {
   Alert,
@@ -180,7 +180,7 @@ export default function ConnectionTab() {
     <>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-          <Typography variant="h6" fontWeight={700}>
+          <Typography variant="h6" sx={{ fontWeight: 700 }}>
             Backlog スペース設定
           </Typography>
           <IconButton
@@ -197,7 +197,7 @@ export default function ConnectionTab() {
             anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
             slotProps={{ paper: { sx: { p: 2, maxWidth: 400 } } }}
           >
-            <Typography variant="subtitle2" fontWeight={700} gutterBottom>
+            <Typography variant="subtitle2" sx={{ fontWeight: 700 }} gutterBottom>
               Backlog スペースとは？
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
@@ -248,7 +248,7 @@ export default function ConnectionTab() {
                   {spaces.map((space) => (
                     <TableRow key={space.id} hover>
                       <TableCell>
-                        <Typography fontWeight={600}>{space.space_key}</Typography>
+                        <Typography sx={{ fontWeight: 600 }}>{space.space_key}</Typography>
                       </TableCell>
                       <TableCell>
                         <Chip label={space.domain} size="small" variant="outlined" />
@@ -410,7 +410,7 @@ export default function ConnectionTab() {
       {/* Jira スペース設定 */}
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mt: 3 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-          <Typography variant="h6" fontWeight={700}>
+          <Typography variant="h6" sx={{ fontWeight: 700 }}>
             Jira スペース設定
           </Typography>
           <IconButton
@@ -427,7 +427,7 @@ export default function ConnectionTab() {
             anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
             slotProps={{ paper: { sx: { p: 2, maxWidth: 400 } } }}
           >
-            <Typography variant="subtitle2" fontWeight={700} gutterBottom>
+            <Typography variant="subtitle2" sx={{ fontWeight: 700 }} gutterBottom>
               Jira スペースとは？
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
@@ -482,7 +482,7 @@ export default function ConnectionTab() {
                   {jiraSpaces.map((space) => (
                     <TableRow key={space.id} hover>
                       <TableCell>
-                        <Typography fontWeight={600}>{space.site_name}</Typography>
+                        <Typography sx={{ fontWeight: 600 }}>{space.site_name}</Typography>
                       </TableCell>
                       <TableCell>
                         <Typography variant="body2" color="text.secondary" sx={{ fontFamily: "monospace", fontSize: 12 }}>

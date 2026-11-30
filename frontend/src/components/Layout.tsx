@@ -150,7 +150,7 @@ export default function Layout() {
               onChange={(_, v) => navigate(v === 3 ? "/settings" : v === 2 ? "/gantt" : v === 1 ? "/tickets" : "/")}
               textColor="inherit"
               sx={{ flexGrow: 1, "& .MuiTab-root": { minHeight: 64 } }}
-              TabIndicatorProps={{ sx: { backgroundColor: "white" } }}
+              slotProps={{ indicator: { sx: { backgroundColor: "white" } } }}
             >
               <Tab label="ダッシュボード" />
               <Tab label="チケット一覧" />

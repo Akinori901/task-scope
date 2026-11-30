@@ -7,7 +7,7 @@ export default function BufferTab() {
 
   return (
     <>
-      <Typography variant="h6" fontWeight={700}>バッファ係数設定</Typography>
+      <Typography variant="h6" sx={{ fontWeight: 700 }}>バッファ係数設定</Typography>
 
       <Card>
         <CardContent>
@@ -15,7 +15,7 @@ export default function BufferTab() {
             推定工数に掛けるバッファ係数の計算パラメータです。不確実性スコア（3軸の加重平均）に基づいて係数が自動算出されます。
           </Alert>
 
-          <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1 }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
             不確実性スコアの重み配分
           </Typography>
           <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5, mb: 3 }}>
@@ -33,7 +33,7 @@ export default function BufferTab() {
                   type="number"
                   value={bufferConfig[key]}
                   onChange={(e) => setBufferConfig({ ...bufferConfig, [key]: Number(e.target.value) })}
-                  inputProps={{ step: 0.05, min: 0, max: 1 }}
+                  slotProps={{ htmlInput: { step: 0.05, min: 0, max: 1 } }}
                   sx={{ width: 100 }}
                 />
                 <Typography variant="caption" color="text.secondary">
@@ -43,7 +43,7 @@ export default function BufferTab() {
             ))}
           </Box>
 
-          <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1 }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
             係数の範囲
           </Typography>
           <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
@@ -56,7 +56,7 @@ export default function BufferTab() {
                 type="number"
                 value={bufferConfig.minCoeff}
                 onChange={(e) => setBufferConfig({ ...bufferConfig, minCoeff: Number(e.target.value) })}
-                inputProps={{ step: 0.1, min: 1.0 }}
+                slotProps={{ htmlInput: { step: 0.1, min: 1.0 } }}
                 sx={{ width: 100 }}
               />
               <Typography variant="caption" color="text.secondary">
@@ -72,7 +72,7 @@ export default function BufferTab() {
                 type="number"
                 value={bufferConfig.maxCoeff}
                 onChange={(e) => setBufferConfig({ ...bufferConfig, maxCoeff: Number(e.target.value) })}
-                inputProps={{ step: 0.1, min: 1.0 }}
+                slotProps={{ htmlInput: { step: 0.1, min: 1.0 } }}
                 sx={{ width: 100 }}
               />
               <Typography variant="caption" color="text.secondary">

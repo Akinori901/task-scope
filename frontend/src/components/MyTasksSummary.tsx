@@ -23,7 +23,7 @@ export default function MyTasksSummary({ stats }: Props) {
             <Typography variant="body2" color="text.secondary">
               担当数
             </Typography>
-            <Typography variant="h5" fontWeight={700}>
+            <Typography variant="h5" sx={{ fontWeight: 700 }}>
               {stats.my_total}
             </Typography>
           </Box>
@@ -33,7 +33,7 @@ export default function MyTasksSummary({ stats }: Props) {
             </Typography>
             <Typography
               variant="h5"
-              fontWeight={700}
+              sx={{ fontWeight: 700 }}
               color={stats.my_overdue > 0 ? "error" : "text.primary"}
             >
               {stats.my_overdue}
@@ -45,7 +45,7 @@ export default function MyTasksSummary({ stats }: Props) {
             </Typography>
             <Typography
               variant="h5"
-              fontWeight={700}
+              sx={{ fontWeight: 700 }}
               color={stats.my_stagnant > 0 ? "warning.main" : "text.primary"}
             >
               {stats.my_stagnant}
