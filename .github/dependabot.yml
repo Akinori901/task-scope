@@ -19,6 +19,8 @@ updates:
         patterns: ["@mui/*"]
       frontend-minor-and-patch:
         update-types: [minor, patch]
+        # 外さないと @mui/* がこちらに振り分けられ、メジャー更新は個別 PR に戻ってしまう
+        exclude-patterns: ["@mui/*"]
     ignore:
       # typescript-eslint が TypeScript 7 に未対応で npm ci が通らない。対応したら外す。
       - dependency-name: typescript
