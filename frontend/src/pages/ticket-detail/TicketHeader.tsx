@@ -62,7 +62,7 @@ export default function TicketHeader({ ticket, ticketId }: Props) {
               ↑ {ticket.parent_ticket_key}
             </Typography>
           )}
-          <Typography variant="h5" fontWeight={700}>
+          <Typography variant="h5" sx={{ fontWeight: 700 }}>
             {ticket.issue_key}
           </Typography>
         </Box>

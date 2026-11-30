@@ -290,9 +290,8 @@ export default function TicketListPage() {
                 >
                   <ListItemText
                     primary={`${spec.issue_key}: ${spec.summary}`}
-                    primaryTypographyProps={{ variant: "body2", noWrap: true }}
                     secondary={new Date(spec.created_at).toLocaleString("ja-JP")}
-                    secondaryTypographyProps={{ variant: "caption" }}
+                    slotProps={{ primary: { variant: "body2", noWrap: true }, secondary: { variant: "caption" } }}
                   />
                 </ListItem>
               ))}

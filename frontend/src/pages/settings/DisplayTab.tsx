@@ -1,5 +1,5 @@
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlineOutlined";
 import PersonIcon from "@mui/icons-material/Person";
 import {
   Box,
@@ -53,7 +53,7 @@ export default function DisplayTab({ myselfSpaceId, setMyselfSpaceId }: Props) {
 
       {/* 自分紐づけ設定 */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-        <Typography variant="h6" fontWeight={700}>
+        <Typography variant="h6" sx={{ fontWeight: 700 }}>
           自分紐づけ設定
         </Typography>
         <IconButton
@@ -70,7 +70,7 @@ export default function DisplayTab({ myselfSpaceId, setMyselfSpaceId }: Props) {
           anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
           slotProps={{ paper: { sx: { p: 2, maxWidth: 400 } } }}
         >
-          <Typography variant="subtitle2" fontWeight={700} gutterBottom>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700 }} gutterBottom>
             自分紐づけとは？
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
@@ -154,7 +154,7 @@ export default function DisplayTab({ myselfSpaceId, setMyselfSpaceId }: Props) {
 
       {/* コメント表示設定 */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, mt: 3 }}>
-        <Typography variant="h6" fontWeight={700}>
+        <Typography variant="h6" sx={{ fontWeight: 700 }}>
           コメント表示設定
         </Typography>
         <IconButton
@@ -171,7 +171,7 @@ export default function DisplayTab({ myselfSpaceId, setMyselfSpaceId }: Props) {
           anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
           slotProps={{ paper: { sx: { p: 2, maxWidth: 400 } } }}
         >
-          <Typography variant="subtitle2" fontWeight={700} gutterBottom>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700 }} gutterBottom>
             コメント表示設定とは？
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -183,7 +183,7 @@ export default function DisplayTab({ myselfSpaceId, setMyselfSpaceId }: Props) {
       <Card>
         <CardContent>
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-            <Typography variant="body1" fontWeight={600} sx={{ minWidth: 200 }}>
+            <Typography variant="body1" sx={{ fontWeight: 600, minWidth: 200 }}>
               コメント初期フィルター
             </Typography>
             <FormControl size="small" sx={{ minWidth: 220 }}>
@@ -211,12 +211,12 @@ export default function DisplayTab({ myselfSpaceId, setMyselfSpaceId }: Props) {
       </Card>
 
       {/* テーマ */}
-      <Typography variant="h6" fontWeight={700} sx={{ mt: 3 }}>テーマ</Typography>
+      <Typography variant="h6" sx={{ fontWeight: 700, mt: 3 }}>テーマ</Typography>
 
       <Card>
         <CardContent>
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-            <Typography variant="body1" fontWeight={600} sx={{ minWidth: 200 }}>
+            <Typography variant="body1" sx={{ fontWeight: 600, minWidth: 200 }}>
               カラーモード
             </Typography>
             <FormControl size="small" sx={{ minWidth: 220 }}>

@@ -53,7 +53,7 @@ export default function StatsCards({ stats }: Props) {
                     {card.label}
                   </Typography>
                 </Box>
-                <Typography variant="h4" fontWeight={700}>
+                <Typography variant="h4" sx={{ fontWeight: 700 }}>
                   {stats[card.key]}
                 </Typography>
               </CardContent>

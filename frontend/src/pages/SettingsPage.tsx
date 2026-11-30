@@ -26,7 +26,7 @@ export default function SettingsPage() {
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
-      <Typography variant="h5" fontWeight={700}>設定</Typography>
+      <Typography variant="h5" sx={{ fontWeight: 700 }}>設定</Typography>
       <Tabs
         value={activeTab}
         onChange={(_: unknown, v: number) => setActiveTab(v)}

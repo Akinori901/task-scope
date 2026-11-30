@@ -45,7 +45,7 @@ export default function EvaluationSection({ evaluation }: Props) {
         <Accordion defaultExpanded={false} sx={{ bgcolor: "background.paper" }}>
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1, width: "100%" }}>
-              <Typography variant="subtitle1" fontWeight={600}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
                 チケット品質
               </Typography>
               <Chip
@@ -86,7 +86,7 @@ export default function EvaluationSection({ evaluation }: Props) {
                           : "error"
                     }
                   />
-                  <Typography variant="body2" fontWeight={700}>
+                  <Typography variant="body2" sx={{ fontWeight: 700 }}>
                     {evaluation.info_completeness_score}%
                   </Typography>
                 </Box>
