@@ -13,8 +13,16 @@ updates:
     schedule:
       interval: monthly
     groups:
+      # @mui/material と @mui/icons-material は同じメジャーでないと npm ci が通らない。
+      # 別々の PR だとどちらも必ず落ちるので、メジャーも含めて 1 本にまとめる。
+      mui:
+        patterns: ["@mui/*"]
       frontend-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # typescript-eslint が TypeScript 7 に未対応で npm ci が通らない。対応したら外す。
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: uv
     directory: /backend
