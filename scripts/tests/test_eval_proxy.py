@@ -161,6 +161,55 @@ class TokenTests(ProxyServerTestCase):
         self.assertEqual(status, 200)
 
 
+class FindSkillsRootTests(unittest.TestCase):
+    """作業ディレクトリをスキル実体のある祖先へ解決する。"""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name).resolve()
+        self.parent = self.root / "monorepo"
+        self.child = self.parent / "service-a"
+        self.child.mkdir(parents=True)
+        (self.parent / ".claude" / "skills" / "review").mkdir(parents=True)
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_returns_nearest_ancestor_with_skills(self) -> None:
+        self.assertEqual(eval_proxy.find_skills_root(self.child), str(self.parent))
+
+    def test_follows_symlinked_skills_dir_to_parent(self) -> None:
+        (self.child / ".claude").mkdir()
+        (self.child / ".claude" / "skills").symlink_to(self.parent / ".claude" / "skills")
+        self.assertEqual(eval_proxy.find_skills_root(self.child), str(self.parent))
+
+    def test_follows_skill_entry_symlinks_to_parent(self) -> None:
+        skills = self.child / ".claude" / "skills"
+        skills.mkdir(parents=True)
+        (skills / "review").symlink_to(self.parent / ".claude" / "skills" / "review")
+        self.assertEqual(eval_proxy.find_skills_root(self.child), str(self.parent))
+
+    def test_child_with_own_skills_stays(self) -> None:
+        (self.child / ".claude" / "skills" / "own").mkdir(parents=True)
+        self.assertEqual(eval_proxy.find_skills_root(self.child), str(self.child))
+
+    def test_none_when_no_skills(self) -> None:
+        other = self.root / "plain" / "repo"
+        other.mkdir(parents=True)
+        with mock.patch.object(eval_proxy.Path, "home", return_value=self.root):
+            self.assertIsNone(eval_proxy.find_skills_root(other))
+
+
+class PathExistsSkillsRootTests(ProxyServerTestCase):
+    def test_skills_root_only_when_requested(self) -> None:
+        with mock.patch.object(eval_proxy, "find_skills_root", return_value="/x") as finder:
+            _, _, plain = self.request("POST", "/path-exists", {"path": "/"})
+            _, _, wanted = self.request("POST", "/path-exists", {"path": "/", "want_skills_root": True})
+        self.assertNotIn("skills_root", plain)
+        self.assertEqual(wanted["skills_root"], "/x")
+        finder.assert_called_once()
+
+
 class AllowedToolsTests(unittest.TestCase):
     def _tools_for(self, allow_bash: bool) -> str:
         with mock.patch.object(eval_proxy, "ALLOW_BASH", allow_bash), mock.patch.object(

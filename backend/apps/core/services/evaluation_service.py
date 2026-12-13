@@ -90,6 +90,37 @@ def proxy_headers() -> dict[str, str]:
     return {"X-Eval-Proxy-Token": token} if token else {}
 
 
+def resolve_work_dir(repo_path: str) -> str:
+    """claude を動かす作業ディレクトリを解決する。
+
+    登録されたリポジトリが、スキルや設定を親ディレクトリと共有する子リポジトリ
+    （子の .claude/skills が親への symlink）の場合、子を cwd にするとスキルは
+    読めても親起点の相対パスが解決できない。ホスト側（eval-proxy）にスキル実体の
+    あるディレクトリを問い合わせ、あればそこを使う。判定できなければ元のパスを
+    そのまま返し、生成自体は止めない（従来動作）。
+    """
+    try:
+        with httpx.Client(timeout=5.0) as client:
+            resp = client.post(
+                f"{EVAL_PROXY_URL}/path-exists",
+                json={"path": repo_path, "want_skills_root": True},
+                headers=proxy_headers(),
+            )
+            resp.raise_for_status()
+            root = resp.json().get("skills_root")
+            return root if isinstance(root, str) and root else repo_path
+    except (httpx.HTTPError, ValueError, KeyError):
+        logger.debug("作業ディレクトリの解決をスキップ: %s", repo_path, exc_info=True)
+        return repo_path
+
+
+def _work_dir(repos: list[CodeRepository]) -> str | None:
+    """claude の作業ディレクトリ。スキル実体のある親があればそちらを使う。"""
+    if not repos:
+        return None
+    return resolve_work_dir(repos[0].local_path)
+
+
 # 方針書ファイル保存先
 POLICIES_DIR = Path("/app/docs/policies")
 
@@ -626,7 +657,7 @@ def generate_qa_items(ticket: Ticket, comments_text: str | None = None) -> tuple
         comments_text = _get_comments_text(ticket)
 
     repos = resolve_repositories(ticket)
-    cwd = repos[0].local_path if repos else None
+    cwd = _work_dir(repos)
     prompt = _build_qa_prompt(ticket, comments_text, repos)
     model = "opus" if cwd else "sonnet"
     response_text = _call_proxy("/generate-qa", prompt, model=model, cwd=cwd)
@@ -676,7 +707,7 @@ def generate_spec(ticket: Ticket, comments_text: str | None = None) -> Comment:
         comments_text = _get_comments_text(ticket)
 
     repos = resolve_repositories(ticket)
-    cwd = repos[0].local_path if repos else None
+    cwd = _work_dir(repos)
     prompt = _build_spec_prompt(ticket, comments_text, repos)
     content = _call_proxy("/generate-spec", prompt, model="opus", cwd=cwd)
 
@@ -870,7 +901,7 @@ def generate_document(ticket: Ticket, kind: str, comments_text: str | None = Non
         comments_text = _get_comments_text(ticket)
 
     repos = resolve_repositories(ticket)
-    cwd = repos[0].local_path if repos else None
+    cwd = _work_dir(repos)
     prompt = build_prompt(ticket, comments_text, repos)
 
     content = _call_proxy(endpoint, prompt, model="opus", cwd=cwd)

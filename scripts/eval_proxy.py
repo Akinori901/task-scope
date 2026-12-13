@@ -220,6 +220,41 @@ def _collect_skills_in(skills_dir: Path, origin: str) -> list[dict]:
     return found
 
 
+def find_skills_root(start: Path) -> str | None:
+    """start から上へ辿り、スキルの「実体」を持つ最も近いディレクトリを返す。
+
+    モノレポなどでは、子リポジトリの .claude/skills が親への symlink で繋いで
+    あることがある。その場合に子を cwd にすると、スキルは読めても、スキルが
+    前提にしている親起点の相対パス（docs/ や設定ファイル）が解決できない。
+    symlink が指す先（＝実体のある親）を返して、そこを cwd に使わせる。
+
+    見つからなければ None（呼び出し側は元のパスをそのまま使う）。
+    ホーム直下（~/.claude）はユーザ全体の設定であって作業ディレクトリでは
+    ないので対象外。
+    """
+    home = Path.home()
+    current = start if start.is_dir() else start.parent
+    for candidate in [current, *current.parents]:
+        if candidate == home or candidate == candidate.parent:
+            break
+        skills = candidate / ".claude" / "skills"
+        if not skills.is_dir():
+            continue
+        # skills 自体が symlink なら、その実体のあるディレクトリを採用する
+        if skills.is_symlink():
+            # skills -> <root>/.claude/skills なので 2 つ上が <root>
+            return str(skills.resolve().parent.parent)
+        # 中身が全部 symlink（親へのリンク集）なら、リンク先の実体側を採用する
+        entries = [e for e in skills.iterdir() if not e.name.startswith(".")]
+        if entries and all(e.is_symlink() for e in entries):
+            # <entry> -> <root>/.claude/skills/<name> なので 3 つ上が <root>
+            resolved = entries[0].resolve().parent.parent.parent
+            if resolved != candidate:
+                return str(resolved)
+        return str(candidate)
+    return None
+
+
 def list_skills(root: Path) -> list[dict]:
     """root とその親ディレクトリの .claude/skills/*/SKILL.md を列挙する。
 
@@ -400,7 +435,13 @@ class ProxyHandler(BaseHTTPRequestHandler):
         if not path:
             self._respond(400, {"error": "path is required"})
             return
-        self._respond(200, {"exists": Path(path).is_dir()})
+        target = Path(path)
+        payload: dict[str, object] = {"exists": target.is_dir()}
+        # 作業ディレクトリの解決用。claude は cwd 直下の .claude/skills しか
+        # 読まないので、祖先にスキルの実体があればそこを返して cwd に使わせる。
+        if data.get("want_skills_root"):
+            payload["skills_root"] = find_skills_root(target)
+        self._respond(200, payload)
 
     def _handle_prompt(self, prompt: str, model: str, max_tokens: int, cwd: str | None = None) -> None:
         try:
