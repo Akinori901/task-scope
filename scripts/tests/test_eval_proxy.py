@@ -99,6 +99,43 @@ class BrowserOriginTests(ProxyServerTestCase):
         self.assertEqual(status, 413)
 
 
+class ContentLengthTests(ProxyServerTestCase):
+    """応答に Content-Length が付き、本文のバイト長と一致すること。
+
+    HTTP/1.0 応答で Content-Length が無いと、受け手は接続が閉じるまでを本文と
+    みなすしかなく、Docker の host.docker.internal 経由で生成文が途中で切れた。
+    """
+
+    def _raw_request(self, path: str, body: dict) -> tuple[int, str | None, bytes]:
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+        conn.request(
+            "POST",
+            path,
+            body=json.dumps(body).encode(),
+            headers={"Host": "localhost", "Content-Type": "application/json"},
+        )
+        resp = conn.getresponse()
+        raw = resp.read()
+        result = resp.status, resp.getheader("Content-Length"), raw
+        conn.close()
+        return result
+
+    def test_multibyte_generated_text_has_exact_content_length(self) -> None:
+        completed = _Completed()
+        completed.stdout = "志望の動機" * 200
+        with mock.patch.object(eval_proxy.subprocess, "run", return_value=completed):
+            status, length, raw = self._raw_request("/evaluate", {"prompt": "p"})
+        self.assertEqual(status, 200)
+        self.assertIsNotNone(length)
+        self.assertEqual(int(length or 0), len(raw))
+        self.assertEqual(json.loads(raw)["text"], "志望の動機" * 200)
+
+    def test_error_response_has_content_length(self) -> None:
+        status, length, raw = self._raw_request("/evaluate", {})
+        self.assertEqual(status, 400)
+        self.assertEqual(int(length or 0), len(raw))
+
+
 class TokenTests(ProxyServerTestCase):
     token = "test-token"
 

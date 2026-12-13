@@ -115,10 +115,10 @@ logs-phpmyadmin: ## phpMyAdminのログ表示
 # ===========================
 
 eval-proxy: ## AI評価プロキシ起動（ホスト上で実行、Claude Code サブスク利用）
-	python3 scripts/eval_proxy.py --port $${EVAL_PROXY_PORT:-19001}
+	python3 -u scripts/eval_proxy.py --port $${EVAL_PROXY_PORT:-19001}
 
 eval-proxy-bg: ## AI評価プロキシをバックグラウンド起動
-	nohup python3 scripts/eval_proxy.py --port $${EVAL_PROXY_PORT:-19001} > /tmp/eval-proxy.log 2>&1 & echo $$! > /tmp/eval-proxy.pid
+	nohup python3 -u scripts/eval_proxy.py --port $${EVAL_PROXY_PORT:-19001} > /tmp/eval-proxy.log 2>&1 & echo $$! > /tmp/eval-proxy.pid
 	@echo "eval-proxy started (PID: $$(cat /tmp/eval-proxy.pid), log: /tmp/eval-proxy.log)"
 
 eval-proxy-stop: ## AI評価プロキシ停止
