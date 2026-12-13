@@ -17,7 +17,7 @@ CHILD = "/host/monorepo/service-a"
 PARENT = "/host/monorepo"
 
 
-def _resp(payload: dict) -> httpx.Response:
+def _resp(payload: dict[str, object]) -> httpx.Response:
     return httpx.Response(200, json=payload, request=httpx.Request("POST", "http://x"))
 
 
